@@ -17,10 +17,11 @@ class CardManager {
 
 
     fun addDish(dish: MenuDish) {
-        val item = items.find { it.dish.id == dish.id }
+        val index = items.indexOfFirst { it.dish.id == dish.id }
 
-        if (item != null) {
-            item.quantity += 1
+        if (index != -1) {
+            val item = items[index]
+            items[index] = item.copy(quantity = item.quantity + 1)
         } else {
             items.add(CardItem(dish = dish, quantity = 1))
         }
@@ -28,11 +29,13 @@ class CardManager {
 
 
     fun removeDish(dish: MenuDish) {
-        val item = items.find { it.dish.id == dish.id }
-        if (item != null) {
-            item.quantity -= 1
-            if (item.quantity <= 0) {
-                items.remove(item)
+        val index = items.indexOfFirst { it.dish.id == dish.id }
+        if (index != -1) {
+            val item = items[index]
+            if (item.quantity <= 1) {
+                items.removeAt(index)
+            } else {
+                items[index] = item.copy(quantity = item.quantity - 1)
             }
         }
     }
